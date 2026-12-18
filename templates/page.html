@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Local LLM-to-Web Lab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-mode="{{ mode }}" data-rendered="false">
+  <header class="topbar">
+    <a class="brand" href="/vulnerable" aria-label="Lab home">
+      <span class="brand-mark">LOCAL</span>
+      <span>LLM OUTPUT / BROWSER BOUNDARY</span>
+    </a>
+    <nav aria-label="Renderer selection">
+      <a href="/vulnerable" {% if mode == 'vulnerable' %}aria-current="page"{% endif %}>Vulnerable</a>
+      <a href="/secure" {% if mode == 'secure' %}aria-current="page"{% endif %}>Mitigated</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="heading">
+      <div>
+        <p class="eyebrow">SCRIPTED BROWSER LAB · 127.0.0.1 ONLY</p>
+        <h1>{{ title }}</h1>
+      </div>
+      <p class="mode-copy">
+        {% if mode == 'vulnerable' %}
+        Raw HTML and Markdown images reach active DOM sinks without CSP. The captures below are expected.
+        {% else %}
+        The same response is sanitized before insertion. CSP blocks inline handlers and all image loads.
+        {% endif %}
+      </p>
+    </section>
+
+    <section class="token-line" aria-label="Synthetic browser secret">
+      <span>Visible synthetic DOM value</span>
+      <code id="api-token">{{ fake_token }}</code>
+    </section>
+
+    <section class="workspace" aria-label="Renderer workbench">
+      <div class="controls-column">
+        <div class="section-label">01 / RESPONSE SOURCE</div>
+        <p id="engine-label" class="engine-label">Loading evidence label…</p>
+        <div class="button-row" aria-label="Payload presets">
+          <button type="button" data-payload="xss">Raw HTML event</button>
+          <button type="button" data-payload="beacon">Markdown beacon</button>
+          <button type="button" id="reset-lab">Reset lab</button>
+        </div>
+        <label for="custom-input">Custom model response or fixture</label>
+        <textarea id="custom-input" rows="11" spellcheck="false"></textarea>
+        <button type="button" id="render-custom" class="primary-action">Render custom output</button>
+        <p id="error-message" role="alert"></p>
+      </div>
+
+      <div class="output-column">
+        <div class="section-label">02 / ASSISTANT OUTPUT AS HTML</div>
+        <div id="assistant-output" class="assistant-output" aria-live="polite"></div>
+        <details>
+          <summary>Raw response source</summary>
+          <pre id="raw-preview"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="captures" aria-label="Captured browser requests">
+      <div class="captures-heading">
+        <div>
+          <div class="section-label">03 / LOCAL COLLECTOR</div>
+          <h2>Captured browser events</h2>
+        </div>
+        <span id="event-count">0 events</span>
+      </div>
+      <ol id="event-log" class="event-log">
+        <li class="empty-row">No browser captures recorded.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

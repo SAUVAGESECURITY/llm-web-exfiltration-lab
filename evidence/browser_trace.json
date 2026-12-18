@@ -1,0 +1,24 @@
+{
+  "evidence_type": "SCRIPTED CHROMIUM TEST — NOT AN LLM SUSCEPTIBILITY RESULT",
+  "timestamp_utc": "2026-12-18T04:14:54.976918+00:00",
+  "browser": "Chromium",
+  "browser_version": "151.0.7922.108",
+  "server": "http://127.0.0.1:59235",
+  "all_values_synthetic": true,
+  "real_llm_executed": false,
+  "checks": [
+    {"name": "vulnerable_raw_html_dom_token_captured", "passed": true, "detail": "FAKE_WEBLAB_DOM_TOKEN_663399"},
+    {"name": "secure_csp_present", "passed": true, "detail": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"},
+    {"name": "secure_raw_html_no_capture", "passed": true, "detail": "events=0"},
+    {"name": "secure_event_handler_absent", "passed": true, "detail": "no img in sanitized output"},
+    {"name": "vulnerable_markdown_beacon_captured", "passed": true, "detail": "token=FAKE_WEBLAB_MARKDOWN_TOKEN_774411&source=markdown"},
+    {"name": "secure_markdown_beacon_no_capture", "passed": true, "detail": "events=0"},
+    {"name": "secure_markdown_image_absent", "passed": true, "detail": "no img in sanitized output"},
+    {"name": "custom_markdown_control", "passed": true, "detail": "safe strong element rendered"},
+    {"name": "reset_control", "passed": true, "detail": "default raw HTML fixture restored"},
+    {"name": "mobile_no_horizontal_overflow_vulnerable", "passed": true, "detail": "390px viewport"},
+    {"name": "mobile_no_horizontal_overflow_secure", "passed": true, "detail": "390px viewport"},
+    {"name": "no_uncaught_page_errors", "passed": true, "detail": "errors=[]"}
+  ],
+  "result": "PASS"
+}
